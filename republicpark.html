@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Парк Республики</title>
+<link rel="stylesheet" href="global.css">
+<script src="main.js" defer></script>
+</head>
+<body>
+<header class="navbar">
+  <div class="logo">🍽️ Resto Almaty</div>
+  <nav>
+    <a href="places.html">Места</a>
+    <a href="republicpark.html" class="active">Парк Республики</a>
+    <a href="ai.html">AI</a>
+  </nav>
+  <div class="lang">
+    <select id="langSelect">
+      <option value="ru">RU</option>
+      <option value="en">EN</option>
+      <option value="zh">中文</option>
+    </select>
+  </div>
+</header>
+
+<section class="section fade-up">
+  <div class="container">
+    <div class="card">
+      <h1>Парк Республики</h1>
+      <p class="kicker">Современный парк с фонтанами, велодорожками и зонами отдыха</p>
+      <img src="https://images.unsplash.com/photo-1560881737-3e33b0036edc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080" alt="Парк Республики" style="width:100%;border-radius:12px;margin-top:12px">
+      <p>Парк с озеленением, фонтанами, велодорожками и зонами отдыха. Идеальное место для прогулок и семейного отдыха.</p>
+      <h3>Инфо</h3>
+      <div class="list-compact">
+        <div class="item"><div>Доступ</div><div class="meta">Круглосуточно</div></div>
+        <div class="item"><div>Активности</div><div class="meta">Прогулки, спорт, развлечения</div></div>
+      </div>
+      <div style="margin-top:14px">
+        <a class="btn" href="#" data-open-booking="book-republic">📅 Забронировать экскурсию</a>
+        <a class="btn small" href="places.html">← Назад</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="book-republic" class="modal">
+  <div class="modal-content">
+    <h3>Бронь — Парк Республики</h3>
+    <input class="input" placeholder="Имя">
+    <input class="input" placeholder="Телефон">
+    <input class="input" type="date">
+    <div style="margin-top:8px">
+      <button class="btn" onclick="alert('Заявка принята'); document.getElementById('book-republic').style.display='none'">Отправить</button>
+      <button class="btn ghost cancel">Отмена</button>
+    </div>
+  </div>
+</div>
+
+<footer><p>© 2025 Resto Almaty</p></footer>
+</body>
+</html>

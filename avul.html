@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>AVUL — Казахская кухня</title>
+  <link rel="stylesheet" href="global.css">
+  <script src="main.js" defer></script>
+</head>
+<body>
+<header class="navbar">
+  <div class="logo">🍽️ Resto Almaty</div>
+  <nav><a href="restaurants.html">Рестораны</a><a href="avul.html" class="active">AVUL</a><a href="ai.html">AI</a></nav>
+  <div class="lang"><select id="langSelect"><option value="ru">RU</option><option value="en">EN</option><option value="zh">中文</option></select></div>
+</header>
+
+<section class="section fade-up">
+  <div class="container">
+    <div class="card">
+      <h1>AVUL</h1>
+      <p class="kicker">Казахская кухня • Традиции в современной подаче</p>
+      <img src="https://thvnext.bing.com/th/id/OIP.E5sWK6mqIcuH05tCApSECQHaE8?w=287&h=192&c=7&r=0&o=7&cb=12&dpr=1.3&pid=1.7&rm=3.jpg" alt="AVUL" style="width:100%;border-radius:12px;margin-top:12px">
+      <h3 style="margin-top:12px">О ресторане</h3>
+      <p>AVUL — авторская кухня по мотивам казахских рецептов. Шеф использует местные продукты и сочетает традиции с современными техниками.</p>
+
+      <h3>Меню (примеры)</h3>
+      <div class="list-compact">
+        <div class="item"><div>Бешпармак</div><div class="meta">3500 ₸</div></div>
+        <div class="item"><div>Кумыс (200мл)</div><div class="meta">800 ₸</div></div>
+        <div class="item"><div>Баурсаки (порция)</div><div class="meta">1000 ₸</div></div>
+      </div>
+
+      <div style="margin-top:14px">
+        <a class="btn" href="#" data-open-booking="book-avul">📅 Забронировать столик</a>
+        <a class="btn ghost" href="ai.html">🤖 Открыть AI</a>
+        <a class="btn small" href="restaurants.html">← Назад</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="book-avul" class="modal"><div class="modal-content">
+  <h3>Бронирование — AVUL</h3>
+  <input class="input" placeholder="Имя"><input class="input" placeholder="Телефон"><input class="input" type="date">
+  <div style="margin-top:8px"><button class="btn" onclick="alert('Заявка отправлена'); document.getElementById('book-avul').style.display='none'">Отправить</button><button class="btn ghost cancel" style="margin-left:8px">Отмена</button></div>
+</div></div>
+
+<footer><p>© 2025 Resto Almaty</p></footer>
+</body>
+</html>

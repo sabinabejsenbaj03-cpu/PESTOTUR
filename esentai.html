@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Прогулка по реке Есентай</title>
+<link rel="stylesheet" href="global.css">
+<script src="main.js" defer></script>
+</head>
+<body>
+<header class="navbar">
+  <div class="logo">🍽️ Resto Almaty</div>
+  <nav>
+    <a href="places.html">Места</a>
+    <a href="esentai.html" class="active">Прогулка по Есентай</a>
+    <a href="ai.html">AI</a>
+  </nav>
+  <div class="lang">
+    <select id="langSelect">
+      <option value="ru">RU</option>
+      <option value="en">EN</option>
+      <option value="zh">中文</option>
+    </select>
+  </div>
+</header>
+
+<section class="section fade-up">
+  <div class="container">
+    <div class="card">
+      <h1>Есентай Променад</h1>
+      <p class="kicker">Современная набережная для прогулок и городских мероприятий</p>
+      <img src="https://images.unsplash.com/photo-1579916345295-2b1b3a4032b8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080" alt="Есентай Променад" style="width:100%;border-radius:12px;margin-top:12px">
+      <p>Прекрасное место для прогулок, встреч с друзьями, проведения мероприятий и посещения кафе. Отлично подходит для вечерних прогулок вдоль реки.</p>
+      <h3>Инфо</h3>
+      <div class="list-compact">
+        <div class="item"><div>Доступ</div><div class="meta">Круглосуточно</div></div>
+        <div class="item"><div>Активности</div><div class="meta">Прогулки, кафе, мероприятия</div></div>
+      </div>
+      <div style="margin-top:14px">
+        <a class="btn" href="#" data-open-booking="book-esentai">📅 Забронировать экскурсию</a>
+        <a class="btn small" href="places.html">← Назад</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="book-esentai" class="modal">
+  <div class="modal-content">
+    <h3>Бронь — Есентай Променад</h3>
+    <input class="input" placeholder="Имя">
+    <input class="input" placeholder="Телефон">
+    <input class="input" type="date">
+    <div style="margin-top:8px">
+      <button class="btn" onclick="alert('Заявка принята'); document.getElementById('book-esentai').style.display='none'">Отправить</button>
+      <button class="btn ghost cancel">Отмена</button>
+    </div>
+  </div>
+</div>
+
+<footer><p>© 2025 Resto Almaty</p></footer>
+</body>
+</html>

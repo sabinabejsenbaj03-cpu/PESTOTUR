@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Музей Кастеева</title>
+<link rel="stylesheet" href="global.css">
+<script src="main.js" defer></script>
+</head>
+<body>
+<header class="navbar">
+  <div class="logo">🍽️ Resto Almaty</div>
+  <nav>
+    <a href="places.html">Места</a>
+    <a href="kasteev.html" class="active">Музей Кастеева</a>
+    <a href="ai.html">AI</a>
+  </nav>
+  <div class="lang">
+    <select id="langSelect">
+      <option value="ru">RU</option>
+      <option value="en">EN</option>
+      <option value="zh">中文</option>
+    </select>
+  </div>
+</header>
+
+<section class="section fade-up">
+  <div class="container">
+    <div class="card">
+      <h1>Музей Кастеева</h1>
+      <p class="kicker">Главная художественная галерея Казахстана</p>
+      <img src="https://images.unsplash.com/photo-1565120130293-5cfa354d2891?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080" alt="Музей Кастеева" style="width:100%;border-radius:12px;margin-top:12px">
+      <p>В музее более 25 тыс. экспонатов: картины, скульптуры и декоративно-прикладное искусство. Отличное место для любителей культуры и искусства.</p>
+      <h3>Инфо</h3>
+      <div class="list-compact">
+        <div class="item"><div>Работа</div><div class="meta">Вт–Вс 10:00–18:00</div></div>
+        <div class="item"><div>Вход</div><div class="meta">Платно</div></div>
+      </div>
+      <div style="margin-top:14px">
+        <a class="btn" href="#" data-open-booking="book-kasteev">📅 Забронировать экскурсию</a>
+        <a class="btn small" href="https://thvnext.bing.com/th/id/OIP.v6C57CTAEEq-TvmR1jiVGAHaE8?o=7&cb=12rm=3&rs=1&pid=ImgDetMain&o=7&rm=3.html">← Назад</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="book-kasteev" class="modal">
+  <div class="modal-content">
+    <h3>Бронь — Музей Кастеева</h3>
+    <input class="input" placeholder="Имя">
+    <input class="input" placeholder="Телефон">
+    <input class="input" type="date">
+    <div style="margin-top:8px">
+      <button class="btn" onclick="alert('Заявка принята'); document.getElementById('book-kasteev').style.display='none'">Отправить</button>
+      <button class="btn ghost cancel">Отмена</button>
+    </div>
+  </div>
+</div>
+
+<footer><p>© 2025 Resto Almaty</p></footer>
+</body>
+</html>

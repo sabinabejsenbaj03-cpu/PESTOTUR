@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Отзывы — Resto Almaty</title>
+  <link rel="stylesheet" href="global.css">
+  <script src="main.js" defer></script>
+</head>
+<body>
+<header class="navbar">
+  <div class="logo">🍽️ Resto Almaty</div>
+  <nav><a href="index.html">Главная</a><a href="reviews.html" class="active">Отзывы</a><a href="booking.html">Бронирование</a></nav>
+  <div class="lang"><select id="langSelect"><option value="ru">RU</option><option value="en">EN</option><option value="zh">中文</option></select></div>
+</header>
+
+<section class="section fade-up">
+  <div class="container">
+    <h1>Отзывы клиентов</h1>
+    <div class="card" style="max-width:720px;margin:12px auto">
+      <form id="revForm" class="form">
+        <label class="label">Имя</label>
+        <input id="revName" class="input" placeholder="Ваше имя">
+        <label class="label">Отзыв</label>
+        <textarea id="revText" class="input" style="height:120px" placeholder="Как прошёл тур? Что понравилось?"></textarea>
+        <button class="btn" type="submit">Отправить отзыв</button>
+      </form>
+    </div>
+
+    <div id="list" style="margin-top:18px"></div>
+  </div>
+</section>
+
+<script>
+document.addEventListener('DOMContentLoaded', ()=>{
+  const form = document.getElementById('revForm');
+  const list = document.getElementById('list');
+
+  function render(){
+    list.innerHTML = '';
+    const arr = JSON.parse(localStorage.getItem('reviews')||'[]').reverse();
+    if(arr.length===0) list.innerHTML = '<p class="muted">Пока нет отзывов — станьте первым!</p>';
+    arr.forEach(r=>{
+      const d = document.createElement('div'); d.className='card slide-up'; d.style.marginBottom='10px';
+      d.innerHTML = `<strong>${r.name}</strong><p style="margin-top:6px">${r.text}</p><div class="muted" style="font-size:0.85em;margin-top:6px">${new Date(r.t).toLocaleString()}</div>`;
+      list.appendChild(d);
+    });
+  }
+
+  form.addEventListener('submit', e=>{
+    e.preventDefault();
+    const name = document.getElementById('revName').value.trim() || 'Аноним';
+    const text = document.getElementById('revText').value.trim();
+    if(!text){ alert('Напишите отзыв'); return; }
+    const arr = JSON.parse(localStorage.getItem('reviews')||'[]');
+    arr.push({name, text, t: Date.now()});
+    localStorage.setItem('reviews', JSON.stringify(arr));
+    form.reset();
+    render();
+  });
+
+  render();
+});
+</script>
+
+<footer><p>© 2025 Resto Almaty</p></footer>
+</body>
+</html>

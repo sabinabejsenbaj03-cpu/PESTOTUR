@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Бронирование — Resto Almaty</title>
+  <link rel="stylesheet" href="global.css">
+  <script src="main.js" defer></script>
+</head>
+<body>
+<header class="navbar">
+  <div class="logo">🍽️ Resto Almaty</div>
+  <nav><a href="index.html">Главная</a><a href="booking.html" class="active">Бронирование</a><a href="ai.html">AI</a></nav>
+  <div class="lang"><select id="langSelect"><option value="ru">RU</option><option value="en">EN</option><option value="zh">中文</option></select></div>
+</header>
+
+<section class="section fade-up">
+  <div class="container">
+    <h1>Забронировать тур</h1>
+    <div class="card" style="max-width:720px;margin:10px auto">
+      <form id="bookForm" class="form">
+        <label class="label">Имя</label>
+        <input id="bName" class="input" placeholder="Ваше имя">
+        <label class="label">Телефон</label>
+        <input id="bPhone" class="input" placeholder="+7 (___) ___-__-__">
+        <label class="label">Дата</label>
+        <input id="bDate" class="input" type="date">
+        <label class="label">Выберите маршрут</label>
+        <select id="bRoute" class="input">
+          <option>Гастро-тур: AVUL → Suno San → NAVAT</option>
+          <option>Природный тур: Ботсад → Кок-Тобе → Медео</option>
+          <option>Комбо: всё вместе (лучшее за 2 дня)</option>
+        </select>
+        <button class="btn" type="submit">Отправить заявку</button>
+      </form>
+      <p class="muted" style="margin-top:8px">Мы свяжемся с вами для подтверждения брони.</p>
+    </div>
+  </div>
+</section>
+
+<script>
+document.getElementById('bookForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  const name = document.getElementById('bName').value.trim();
+  const phone = document.getElementById('bPhone').value.trim();
+  const date = document.getElementById('bDate').value;
+  if(!name || !phone || !date){ alert('Заполните все поля'); return; }
+  // store booking locally (demo)
+  const bookings = JSON.parse(localStorage.getItem('bookings')||'[]');
+  bookings.push({name, phone, date, route: document.getElementById('bRoute').value, t:Date.now()});
+  localStorage.setItem('bookings', JSON.stringify(bookings));
+  alert('Заявка отправлена — мы свяжемся с Вами.');
+  this.reset();
+});
+</script>
+
+<footer><p>© 2025 Resto Almaty</p></footer>
+</body>
+</html>

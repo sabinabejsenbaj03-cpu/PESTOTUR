@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Marrone Rosso</title>
+<link rel="stylesheet" href="global.css">
+<script src="main.js" defer></script>
+</head>
+<body>
+<header class="navbar">
+  <div class="logo">🍽️ Resto Almaty</div>
+  <nav>
+    <a href="restaurants.html">Рестораны</a>
+    <a href="marrone.html" class="active">Marrone Rosso</a>
+    <a href="ai.html">AI</a>
+  </nav>
+</header>
+
+<section class="section fade-up">
+  <div class="container">
+    <div class="card">
+      <h1>Marrone Rosso</h1>
+      <p class="kicker">Кофейня с десертами и атмосферой уюта.</p>
+      <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwxMTc3M3wwfDF8c2VhcmNofDF8fGNvZmZlJTIwY2Fmw7FmfGVufDB8fHx8MTY5Mjc2NjA3Mw&ixlib=rb-4.0.3&q=80&w=1080" alt="Marrone Rosso" style="width:100%;border-radius:12px;margin-top:12px">
+
+      <h3>О ресторане</h3>
+      <p>Marrone Rosso — уютная кофейня в центре города. Здесь подают кофе, горячие напитки, десерты и легкие закуски. Идеальное место для встреч и отдыха с друзьями или коллегами.</p>
+
+      <h3>Меню</h3>
+      <div class="list-compact">
+        <div class="item"><div>Кофе латте</div><div class="meta">1500 ₸</div></div>
+        <div class="item"><div>Тирамису</div><div class="meta">2000 ₸</div></div>
+        <div class="item"><div>Сэндвич с курицей</div><div class="meta">1800 ₸</div></div>
+      </div>
+
+      <div style="margin-top:14px">
+        <a class="btn" href="#" data-open-booking="book-marrone">📅 Забронировать</a>
+        <a class="btn ghost" href="ai.html">🤖 Открыть AI</a>
+        <a class="btn small" href="restaurants.html">← Назад</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="book-marrone" class="modal">
+  <div class="modal-content">
+    <h3>Бронь — Marrone Rosso</h3>
+    <input class="input" placeholder="Имя">
+    <input class="input" placeholder="Телефон">
+    <input class="input" type="date">
+    <div style="margin-top:8px">
+      <button class="btn" onclick="alert('Заявка принята'); document.getElementById('book-marrone').style.display='none'">Отправить</button>
+      <button class="btn ghost cancel">Отмена</button>
+    </div>
+  </div>
+</div>
+
+<footer><p>© 2025 Resto Almaty quest tour</p></footer>
+</body>
+</html>

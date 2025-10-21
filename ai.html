@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>SmartTaste AI — Taya</title>
+  <link rel="stylesheet" href="global.css">
+  <script src="main.js" defer></script>
+  <style>
+    /* быстрые стили для интерфейса AI */
+    .ai-wrap{ max-width:900px;margin:40px auto;padding:0 20px }
+    .ai-box{ display:flex; gap:20px; flex-wrap:wrap; align-items:flex-start }
+    .ai-questions, .ai-result{ flex:1; min-width:280px; background:#fff;border-radius:16px;padding:18px; box-shadow:0 10px 30px rgba(0,0,0,0.06) }
+    .question{ margin-bottom:12px }
+    .chip{ display:inline-block;padding:8px 12px;border-radius:999px;border:1px solid rgba(0,0,0,0.06);margin:6px;cursor:pointer }
+    .chip.active{ background:linear-gradient(90deg,#ff8a66,#ff5a8f); color:#fff; border:none }
+    .result-card{ background:linear-gradient(90deg,#fff6f5,#fffaf8); padding:14px;border-radius:12px }
+  </style>
+</head>
+<body>
+<header class="navbar">
+  <div class="logo">🍽️ Resto Almaty</div>
+  <nav><a href="index.html">Главная</a><a href="about.html">О нас</a><a href="ai.html" class="active">SmartTaste AI</a></nav>
+  <div class="lang"><select id="langSelect"><option value="ru">RU</option><option value="en">EN</option><option value="zh">中文</option></select></div>
+</header>
+
+<section class="section fade-up">
+  <div class="ai-wrap">
+    <h1>Привет! Я — Taya🤖</h1>
+    <p class="kicker">Давай я помогу подобрать ресторан и блюдо — отвечай на вопросы ниже</p>
+
+    <div class="ai-box">
+      <div class="ai-questions">
+        <div class="question">
+          <strong>1) Что вы предпочитаете?</strong>
+          <div id="q1">
+            <span class="chip" data-val="meat">Мясное</span>
+            <span class="chip" data-val="fish">Морепродукты</span>
+            <span class="chip" data-val="spicy">Острое</span>
+            <span class="chip" data-val="sweet">Сладкое</span>
+            <span class="chip" data-val="light">Лёгкое/вег</span>
+          </div>
+        </div>
+
+        <div class="question">
+          <strong>2) Какой настрой?</strong>
+          <div id="q2">
+            <span class="chip" data-val="cozy">Уютно</span>
+            <span class="chip" data-val="fast">Быстро</span>
+            <span class="chip" data-val="festive">Празднично</span>
+            <span class="chip" data-val="romantic">Романтично</span>
+          </div>
+        </div>
+
+        <div class="question">
+          <strong>3) Примерный бюджет на человека?</strong>
+          <div id="q3">
+            <span class="chip" data-val="low">До 1500 ₸</span>
+            <span class="chip" data-val="mid">1500–3500 ₸</span>
+            <span class="chip" data-val="high">Больше 3500 ₸</span>
+          </div>
+        </div>
+
+        <div style="margin-top:12px">
+          <button id="aiGo" class="btn">Подобрать</button>
+          <button id="aiReset" class="btn ghost">Сбросить</button>
+        </div>
+      </div>
+
+      <div class="ai-result">
+        <h3>Рекомендация</h3>
+        <div id="resultArea" class="result-card">
+          <p>Ответьте на вопросы слева и нажмите «Подобрать» — я предложу ресторан, блюдо и адрес.</p>
+        </div>
+        <div style="margin-top:14px">
+          <a id="openMap" class="btn ghost" href="#" target="_blank" style="display:none">Открыть на карте</a>
+          <a id="openResto" class="btn" href="#" style="display:none">Перейти к странице ресторана</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+document.addEventListener('DOMContentLoaded', ()=> {
+  // chips toggle
+  document.querySelectorAll('.chip').forEach(ch=>{
+    ch.addEventListener('click', ()=> ch.classList.toggle('active'));
+  });
+
+  const aiGo = document.getElementById('aiGo');
+  const aiReset = document.getElementById('aiReset');
+  const resultArea = document.getElementById('resultArea');
+  const openMap = document.getElementById('openMap');
+  const openResto = document.getElementById('openResto');
+
+  const restaurants = [
+    { id:'avul', name:'AVUL', cuisine:'Казахская', address:'ул. Абая 12, Алматы', dish:'Бешпармак' , url:'avul.html' },
+    { id:'sunosan', name:'Suno San', cuisine:'Японская / Азиатская', address:'пр. Достык 45, Алматы', dish:'Суши ассорти', url:'sunosan.html' },
+    { id:'navat', name:'NAVAT', cuisine:'Казахско-Уйгурская', address:'ул. Панфилова 34, Алматы', dish:'Лагман', url:'navat.html' }
+  ];
+
+  function collectAnswers(){
+    const picks = {};
+    ['q1','q2','q3'].forEach(id=>{
+      const els = Array.from(document.querySelectorAll(`#${id} .chip.active`)).map(e=>e.dataset.val);
+      picks[id] = els;
+    });
+    return picks;
+  }
+
+  aiGo.addEventListener('click', ()=>{
+    const a = collectAnswers();
+    // simple rule-based scoring
+    const scores = restaurants.map(r => ({r, score:0}));
+    // preferences mapping
+    scores.forEach(s=>{
+      const r = s.r;
+      // q1
+      if(a.q1.includes('meat') && r.name==='AVUL') s.score += 3;
+      if(a.q1.includes('fish') && r.name==='Suno San') s.score += 3;
+      if(a.q1.includes('spicy') && r.name==='NAVAT') s.score += 3;
+      if(a.q1.includes('light') && r.name==='Suno San') s.score += 2;
+      if(a.q1.includes('sweet') && r.name==='AVUL') s.score += 1;
+      // q2 mood
+      if(a.q2.includes('cozy') && (r.name==='AVUL' || r.name==='NAVAT')) s.score += 2;
+      if(a.q2.includes('festive') && r.name==='Suno San') s.score += 1;
+      if(a.q2.includes('romantic') && r.name==='Suno San') s.score += 2;
+      // q3 budget
+      if(a.q3.includes('low') && r.name==='NAVAT') s.score += 2;
+      if(a.q3.includes('mid')) s.score += 2;
+      if(a.q3.includes('high') && r.name==='Suno San') s.score += 2;
+    });
+
+    scores.sort((a,b)=>b.score-a.score);
+    const best = scores[0].r;
+    // show result
+    resultArea.innerHTML = `<h4 style="margin:0">${best.name} — ${best.cuisine}</h4>
+      <p style="margin:8px 0 0">Рекомендуем: <strong>${best.dish}</strong></p>
+      <p style="margin:6px 0 0">${best.address}</p>
+      <p style="margin-top:8px;color:#6b7280">Почему: подобрано под ваши ответы</p>`;
+    openMap.style.display='inline-block';
+    openResto.style.display='inline-block';
+    // map link (uses Google Maps search)
+    openMap.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(best.address + ' ' + best.name);
+    openResto.href = best.url;
+  });
+
+  aiReset.addEventListener('click', ()=> {
+    document.querySelectorAll('.chip.active').forEach(c => c.classList.remove('active'));
+    resultArea.innerHTML = `<p>Ответьте на вопросы и нажмите «Подобрать» — я предложу ресторан.</p>`;
+    openMap.style.display='none'; openResto.style.display='none';
+  });
+
+  // greet by name if registered
+  const name = localStorage.getItem('userName');
+  if(name){
+    const intro = document.createElement('div'); intro.className='kicker'; intro.textContent = `Привет, ${name}! Я помогу подобрать ресторан.`; document.querySelector('.ai-wrap').prepend(intro);
+  }
+});
+</script>
+
+<footer><p>© 2025 Resto Almaty</p></footer>
+</body>
+</html>

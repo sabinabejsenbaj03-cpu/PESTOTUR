@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Hardee’s</title>
+<link rel="stylesheet" href="global.css">
+<script src="main.js" defer></script>
+</head>
+<body>
+<header class="navbar">
+  <div class="logo">🍔 Resto Almaty</div>
+  <nav>
+    <a href="restaurants.html">Рестораны</a>
+    <a href="hardees.html" class="active">Hardee’s</a>
+    <a href="ai.html">AI</a>
+  </nav>
+</header>
+
+<section class="section fade-up">
+  <div class="container">
+    <div class="card">
+      <h1>Hardee’s</h1>
+      <p class="kicker">Популярная сеть бургеров и фастфуда.</p>
+      <img src="https://media-cdn.tripadvisor.com/media/photo-s/0f/38/d7/75/photo0jpg.jpg" alt="Hardee’s" style="width:100%;border-radius:12px;margin-top:12px">
+
+      <h3>О ресторане</h3>
+      <p>Hardee’s предлагает разнообразные бургеры, картофель фри и напитки. Отличное место для быстрого перекуса и встреч с друзьями.</p>
+
+      <h3>Меню</h3>
+      <div class="list-compact">
+        <div class="item"><div>Чизбургер</div><div class="meta">1500 ₸</div></div>
+        <div class="item"><div>Биг Тейсти</div><div class="meta">2500 ₸</div></div>
+        <div class="item"><div>Картофель фри</div><div class="meta">800 ₸</div></div>
+      </div>
+
+      <div style="margin-top:14px">
+        <a class="btn" href="#" data-open-booking="book-hardees">📅 Забронировать</a>
+        <a class="btn ghost" href="ai.html">🤖 Открыть AI</a>
+        <a class="btn small" href="restaurants.html">← Назад</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="book-hardees" class="modal">
+  <div class="modal-content">
+    <h3>Бронь — Hardee’s</h3>
+    <input class="input" placeholder="Имя">
+    <input class="input" placeholder="Телефон">
+    <input class="input" type="date">
+    <div style="margin-top:8px">
+      <button class="btn" onclick="alert('Заявка принята'); document.getElementById('book-hardees').style.display='none'">Отправить</button>
+      <button class="btn ghost cancel">Отмена</button>
+    </div>
+  </div>
+</div>
+
+<footer><p>© 2025 Resto Almaty quest tour</p></footer>
+</body>
+</html>

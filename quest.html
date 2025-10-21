@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title data-ru="Квест" data-en="Quest" data-zh="任务">Квест</title>
+  <link rel="stylesheet" href="global.css">
+  <script src="main.js" defer></script>
+  <style>
+    .quest{ max-width:900px; margin:32px auto; padding:0 18px; }
+    .hint{ background:linear-gradient(90deg,#eafff7,#fff7e6); padding:12px; border-radius:10px; box-shadow:var(--shadow); margin-bottom:14px; }
+    .answers{ display:flex; gap:10px; flex-wrap:wrap; }
+    .answer{ padding:10px 14px; border-radius:10px; border:1px solid rgba(6,32,40,0.06); cursor:pointer; }
+    .answer.correct{ background:linear-gradient(90deg,var(--accent),var(--accent2)); color:#07121a; border:none; }
+  </style>
+</head>
+<body>
+  <div class="header fade-up">
+    <div class="logo"><div class="mark">RA</div><div><div data-ru="Resto Almaty">Resto Almaty</div><div class="muted">Квест-игра</div></div></div>
+    <nav class="nav"><a href="index.html">Главная</a><a class="btn" href="register.html">Регистрация</a><select id="langSelect"><option value="ru">RU</option><option value="en">EN</option><option value="zh">中文</option></select></nav>
+  </div>
+
+  <main>
+    <section class="section fade-up quest">
+      <h1 data-ru="Гастро-квест: узнай, куда дальше" data-en="Gastro-quest: find out where next" data-zh="美食任务：找出下一个目的地">Гастро-квест: узнай, куда дальше</h1>
+
+      <div class="card slide-up">
+        <div class="hint" id="hintText">
+          <strong data-ru="Загадка 1" data-en="Riddle 1" data-zh="谜题1">Загадка 1</strong>
+          <p data-ru="Я зелёный и тихий, с аллеями и цветами — где тебя ждёт аромат свежего чая и природа." data-en="I'm green and calm, with alleys and flowers — where fresh tea aroma and nature awaits." data-zh="我绿意盎然、安静，有林荫小道与花卉——有新鲜茶香与自然等待你。">Я зелёный и тихий, с аллеями и цветами — где тебя ждёт аромат свежего чая и природа.</p>
+        </div>
+
+        <div>
+          <div class="answers">
+            <div class="answer" data-place="botanical" data-correct="true">Ботанический сад</div>
+            <div class="answer" data-place="medeo">Медео</div>
+            <div class="answer" data-place="koktobe">Кок-Тобе</div>
+            <div class="answer" data-place="park28">Парк 28 панфиловцев</div>
+          </div>
+        </div>
+
+        <div id="questResult" style="margin-top:14px;"></div>
+      </div>
+
+      <div class="card slide-up" style="margin-top:18px">
+        <h3 data-ru="Как это работает" data-en="How it works" data-zh="如何运作">Как это работает</h3>
+        <ol>
+          <li data-ru="Прочитайте подсказку." data-en="Read the hint." data-zh="阅读提示">Прочитайте подсказку.</li>
+          <li data-ru="Выберите ответ — если он верен, вы откроете страницу места." data-en="Choose an answer — if correct, you'll open the place page." data-zh="选择答案——若正确，将打开地点页面。">Выберите ответ — если он верен, вы откроете страницу места.</li>
+          <li data-ru="Проходите несколько загадок и получите сертификат/промокод." data-en="Solve several riddles and receive a certificate/promo code." data-zh="完成若干谜题并获得证书/优惠码。">Проходите несколько загадок и получите сертификат/промокод.</li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+<script>
+document.addEventListener('DOMContentLoaded', ()=>{
+  document.querySelectorAll('.answer').forEach(a=>{
+    a.addEventListener('click', ()=>{
+      const correct = a.dataset.correct === 'true';
+      const res = document.getElementById('questResult');
+      if(correct){
+        a.classList.add('correct');
+        res.innerHTML = `<div class="kicker">Верно!</div><p>Открываем страницу места...</p><div style="margin-top:8px"><a class="btn" href="${a.dataset.place}.html">Перейти к ${a.textContent}</a></div>`;
+      } else {
+        a.style.opacity = 0.6;
+        res.innerHTML = `<p class="muted">Неверно — попробуйте ещё раз или возьмите подсказку.</p>`;
+      }
+    });
+  });
+});
+</script>
+
+<footer class="footer fade-up"><div>© 2025 Resto Almaty</div><div class="muted">Удачи в квесте!</div></footer>
+</body>
+</html>

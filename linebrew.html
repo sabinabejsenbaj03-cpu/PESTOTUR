@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Line Brew</title>
+<link rel="stylesheet" href="global.css">
+<script src="main.js" defer></script>
+</head>
+<body>
+<header class="navbar">
+  <div class="logo">🍽️ Resto Almaty</div>
+  <nav>
+    <a href="restaurants.html">Рестораны</a>
+    <a href="linebrew.html" class="active">Line Brew</a>
+    <a href="ai.html">AI</a>
+  </nav>
+</header>
+
+<section class="section fade-up">
+  <div class="container">
+    <div class="card">
+      <h1>Line Brew</h1>
+      <p class="kicker">Европейская кухня, лучшие стейки и живая музыка.</p>
+      <img src="https://tse1.mm.bing.net/th/id/OIP.cYLVlqtKtYTqksk0dV3QjQHaJQ?cb=12&rs=1&pid=ImgDetMain&o=7&rm=3.jpg" alt="Line Brew" style="width:100%;border-radius:12px;margin-top:12px">
+      
+      <h3>О ресторане</h3>
+      <p>Line Brew — уютное место для любителей европейской кухни. Здесь подают лучшие стейки, свежие салаты, пасту и десерты. Вечерами играет живая музыка, создавая непринужденную атмосферу для друзей и семьи.</p>
+
+      <h3>Меню</h3>
+      <div class="list-compact">
+        <div class="item"><div>Стейк рибай</div><div class="meta">4500 ₸</div></div>
+        <div class="item"><div>Салат Цезарь</div><div class="meta">1800 ₸</div></div>
+        <div class="item"><div>Паста карбонара</div><div class="meta">2200 ₸</div></div>
+      </div>
+
+      <div style="margin-top:14px">
+        <a class="btn" href="#" data-open-booking="book-linebrew">📅 Забронировать</a>
+        <a class="btn ghost" href="ai.html">🤖 Открыть AI</a>
+        <a class="btn small" href="restaurants.html">← Назад</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="book-linebrew" class="modal">
+  <div class="modal-content">
+    <h3>Бронь — Line Brew</h3>
+    <input class="input" placeholder="Имя">
+    <input class="input" placeholder="Телефон">
+    <input class="input" type="date">
+    <div style="margin-top:8px">
+      <button class="btn" onclick="alert('Заявка принята'); document.getElementById('book-linebrew').style.display='none'">Отправить</button>
+      <button class="btn ghost cancel">Отмена</button>
+    </div>
+  </div>
+</div>
+
+<footer><p>© 2025 Resto Almaty quest tour</p></footer>
+</body>
+</html>
